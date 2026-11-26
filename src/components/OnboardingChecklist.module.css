@@ -1,0 +1,21 @@
+.section { padding-top: 43px; }
+.heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.eyebrow { margin-bottom: 11px; color: #98a2b3; text-transform: uppercase; letter-spacing: .1em; font-size: 10px; font-weight: 750; }
+.heading h2 { color: #202b3f; font-size: 17px; letter-spacing: -.02em; }
+.resetButton { padding: 3px 0; border: 0; background: transparent; color: #635bff; font-size: 12px; font-weight: 700; cursor: pointer; }
+.list { margin-top: 20px; overflow: hidden; background: white; border: 1px solid #eaedf2; border-radius: 12px; }
+.item { display: flex; align-items: center; gap: 15px; min-height: 88px; padding: 15px 19px; border-bottom: 1px solid #edf0f4; transition: .2s ease; }
+.item:last-child { border-bottom: 0; }
+.item:hover { background: #fbfbff; }
+.checkButton { display: grid; place-items: center; width: 22px; height: 22px; flex: 0 0 22px; border: 1.5px solid #cbd2df; border-radius: 50%; background: #fff; color: #fff; font-size: 12px; cursor: pointer; }
+.checkButtonComplete { border-color: #635bff; background: #635bff; }
+.icon { display: grid; place-items: center; width: 37px; height: 37px; flex: 0 0 37px; border-radius: 9px; background: #f0efff; color: #635bff; font-size: 18px; }
+.copy { min-width: 0; flex: 1; }
+.copy h3 { color: #344054; font-size: 13px; font-weight: 700; }
+.copy p { margin-top: 5px; color: #98a2b3; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.actionButton { display: flex; align-items: center; gap: 11px; padding: 7px 0; border: 0; background: transparent; color: #635bff; font-size: 12px; font-weight: 700; cursor: pointer; }
+.actionButton span { font-size: 17px; }
+.complete .copy h3 { color: #687386; text-decoration: line-through; text-decoration-color: #c2c7d1; }
+.complete .actionButton { color: #98a2b3; }
+@media (max-width: 1050px) { .actionButton { font-size: 11px; } }
+@media (max-width: 560px) { .item { gap: 10px; padding: 14px 12px; } .icon { display: none; } .copy p { white-space: normal; line-height: 1.4; } .actionButton { width: 20px; overflow: hidden; white-space: nowrap; } .actionButton span { display: inline; } }

@@ -1,0 +1,18 @@
+.shell { min-height: 100vh; display: flex; background: #f7f8fb; color: #172033; }
+.sidebar { width: 244px; flex: 0 0 244px; padding: 28px 16px 18px; display: flex; flex-direction: column; background: #fff; border-right: 1px solid #e7eaf0; }
+.brand { display: flex; align-items: center; gap: 10px; padding: 0 14px 40px; color: #182339; font-size: 20px; font-weight: 750; letter-spacing: -.04em; }
+.brandMark { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 10px; background: #635bff; color: white; font-size: 15px; }
+.navigation { display: grid; gap: 6px; }
+.navItem { display: flex; align-items: center; gap: 13px; padding: 11px 14px; border-radius: 9px; color: #697386; font-size: 14px; font-weight: 600; }
+.navItem:hover, .navItemActive { color: #5048d8; background: #f0efff; }
+.navItem span { width: 18px; text-align: center; font-size: 17px; }
+.sidebarBottom { margin-top: auto; }
+.resetButton { width: 100%; margin-bottom: 16px; padding: 9px 12px; border: 1px solid #e5e7ef; border-radius: 8px; background: white; color: #697386; text-align: left; font-size: 12px; cursor: pointer; }
+.userCard { display: flex; align-items: center; gap: 9px; padding: 14px 10px 0; border-top: 1px solid #edf0f4; font-size: 12px; }
+.avatar, .topAvatar { display: grid; place-items: center; border-radius: 50%; background: #dce3ff; color: #4e5ba4; font-size: 10px; font-weight: 800; }
+.avatar { width: 31px; height: 31px; }
+.userCard strong, .userCard span { display: block; }.userCard strong { color: #344054; font-size: 12px; }.userCard span { margin-top: 3px; color: #98a2b3; font-size: 11px; }
+.main { width: min(100%, 1510px); padding: 0 42px 54px; }
+.topBar { height: 82px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #eaedf2; }
+.breadcrumbs { display: flex; gap: 10px; color: #98a2b3; font-size: 13px; text-transform: capitalize; }.breadcrumbs strong { color: #344054; }.topAvatar { width: 34px; height: 34px; }
+@media (max-width: 820px) { .sidebar { width: 68px; flex-basis: 68px; padding: 22px 9px; }.brand { justify-content: center; padding: 0 0 35px; }.brand > span:last-child, .navItem:not(.navItemActive) span + *, .navItemActive span + *, .userCard > div:not(.avatar) { display: none; }.navItem { justify-content: center; padding: 12px 8px; }.navItem span { width: auto; }.userCard { justify-content: center; padding: 14px 0 0; }.resetButton { padding: 8px 4px; overflow: hidden; white-space: nowrap; font-size: 0; text-align: center; }.resetButton:first-letter { font-size: 16px; }.main { padding: 0 20px 35px; } }

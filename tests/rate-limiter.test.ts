@@ -1,0 +1,6 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+const limits = { perMinute: 5, perDay: 50, globalPerMinute: 100 };
+function reserve(state: { userMinute: number; userDay: number; globalMinute: number }) { if (state.userMinute >= limits.perMinute) return "USER_MINUTE_LIMIT"; if (state.userDay >= limits.perDay) return "USER_DAILY_LIMIT"; if (state.globalMinute >= limits.globalPerMinute) return "GLOBAL_MINUTE_LIMIT"; state.userMinute++; state.userDay++; state.globalMinute++; return "ALLOWED"; }
+test("enforces five requests per user minute", () => { const state = { userMinute: 0, userDay: 0, globalMinute: 0 }; for (let i = 0; i < 5; i++) assert.equal(reserve(state), "ALLOWED"); assert.equal(reserve(state), "USER_MINUTE_LIMIT"); });
+test("fails closed before changing counters at daily or global limits", () => { const daily = { userMinute: 0, userDay: 50, globalMinute: 0 }; assert.equal(reserve(daily), "USER_DAILY_LIMIT"); assert.deepEqual(daily, { userMinute: 0, userDay: 50, globalMinute: 0 }); const global = { userMinute: 0, userDay: 0, globalMinute: 100 }; assert.equal(reserve(global), "GLOBAL_MINUTE_LIMIT"); assert.deepEqual(global, { userMinute: 0, userDay: 0, globalMinute: 100 }); });

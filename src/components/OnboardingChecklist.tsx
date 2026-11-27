@@ -8,14 +8,15 @@ type OnboardingChecklistProps = {
   completedStepIds: number[];
   onToggle: (stepId: number) => void;
   onReset: () => void;
+  showReset?: boolean;
 };
 
-export function OnboardingChecklist({ steps, completedStepIds, onToggle, onReset }: OnboardingChecklistProps) {
+export function OnboardingChecklist({ steps, completedStepIds, onToggle, onReset, showReset = true }: OnboardingChecklistProps) {
   return (
     <section className={styles.section} id="checklist">
       <div className={styles.heading}>
         <div><p className={styles.eyebrow}>Getting started</p><h2>Your onboarding checklist</h2></div>
-        <button className={styles.resetButton} onClick={onReset}>Reset</button>
+        {showReset && <button className={styles.resetButton} onClick={onReset}>Reset</button>}
       </div>
       <div className={styles.list}>
         {steps.map((step) => {

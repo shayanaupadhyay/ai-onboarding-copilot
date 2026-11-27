@@ -15,6 +15,7 @@
 
 # next.js
 /.next/
+/.next-test/
 /out/
 
 # production
@@ -30,8 +31,10 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# env files (never commit local credentials or environment configuration)
 .env*
+!.env.example
+FlowDesk_Synthetic_Data_and_SQL(2).zip
 
 # vercel
 .vercel

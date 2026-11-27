@@ -1,0 +1,8 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { MAX_RETRY_AFTER_SECONDS, rateLimitedCopilotResponse, sanitizeRetryAfterSeconds, shouldCallGemini, unauthenticatedCopilotResponse } from "../src/lib/copilot-api.ts";
+
+test("unauthenticated API contract returns 401 before Gemini", () => { const response = unauthenticatedCopilotResponse(); assert.equal(response.status, 401); assert.equal(shouldCallGemini(false, null), false); });
+test("rate-limited API contract returns 429 and a safe Retry-After header", () => { const response = rateLimitedCopilotResponse({ allowed: false, retry_after_seconds: 42 }); assert.equal(response.status, 429); assert.equal(response.headers["Retry-After"], "42"); assert.equal(response.body.code, "RATE_LIMITED"); assert.equal(shouldCallGemini(true, { allowed: false, retry_after_seconds: 42 }), false); });
+test("limiter failures fail closed before the mocked Gemini boundary", () => { assert.equal(shouldCallGemini(true, null, true), false); assert.equal(shouldCallGemini(true, { allowed: true, retry_after_seconds: 0 }, false), true); });
+test("sanitizes unsafe Retry-After values", () => { for (const value of [0, -5, "bad", Number.NaN, Number.POSITIVE_INFINITY]) assert.equal(sanitizeRetryAfterSeconds(value), 1); assert.equal(sanitizeRetryAfterSeconds(1.2), 2); assert.equal(sanitizeRetryAfterSeconds(MAX_RETRY_AFTER_SECONDS + 100), MAX_RETRY_AFTER_SECONDS); const response = rateLimitedCopilotResponse({ allowed: false, retry_after_seconds: -10 }); assert.equal(response.headers["Retry-After"], "1"); assert.equal(response.body.retryAfterSeconds, 1); });

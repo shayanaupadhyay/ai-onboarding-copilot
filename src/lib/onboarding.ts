@@ -16,6 +16,11 @@ export type Recommendation = {
   stepId: number | null;
 };
 
+export type RecommendationContext = {
+  activation?: ActivationState;
+  workspaceExists?: boolean;
+};
+
 export type CopilotResponse = {
   answer: string;
   supported: boolean;
@@ -29,8 +34,12 @@ export const onboardingSteps: OnboardingStep[] = [
   { id: 5, title: "Complete onboarding", description: "Review your setup and get ready to make progress.", icon: "✦" },
 ];
 
-export function getNextRecommendation(completedStepIds: number[], steps = onboardingSteps): Recommendation {
-  const nextStep = steps.find((step) => !completedStepIds.includes(step.id));
+export function getNextRecommendation(completedStepIds: number[], steps = onboardingSteps, context: RecommendationContext = {}): Recommendation {
+  const workspaceReady = context.workspaceExists || completedStepIds.includes(1) || context.activation;
+  if (context.activation && isActivated(context.activation)) {
+    return { title: "Review your activated workspace", reason: "Your first project and simulated teammate invitation are recorded. Review your workspace or continue exploring FlowDesk.", stepId: null };
+  }
+  const nextStep = steps.find((step) => !completedStepIds.includes(step.id) && !(workspaceReady && step.id === 1));
 
   if (!nextStep) {
     return { title: "Review your workspace", reason: "Your checklist is complete. Take a moment to review your setup.", stepId: null };

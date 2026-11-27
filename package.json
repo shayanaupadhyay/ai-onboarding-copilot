@@ -6,10 +6,15 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "test:rate-limit": "node --experimental-strip-types scripts/test-copilot-rate-limiter.ts",
+    "test:rate-limit-concurrency": "node --experimental-strip-types scripts/test-copilot-rate-limiter-concurrency.ts",
     "lint": "eslint",
-    "test": "node --experimental-strip-types --test tests/onboarding.test.ts"
+    "test": "node --experimental-strip-types --test tests/onboarding.test.ts tests/workspace.test.ts tests/copilot.test.ts tests/evaluations.test.ts tests/synthetic-analytics.test.ts tests/live-evaluations.test.ts tests/rate-limiter.test.ts tests/copilot-api.test.ts"
   },
   "dependencies": {
+    "@google/genai": "^3.6.1",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.119.2",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0"
